@@ -8,11 +8,7 @@ name = "shiny_salon_api"
 path = "src/lib.rs"
 
 [[bin]]
-name = "index"
-path = "api/index.rs"
-
-[[bin]]
-name = "server"
+name = "shiny-salon-api"
 path = "src/main.rs"
 
 [dependencies]
