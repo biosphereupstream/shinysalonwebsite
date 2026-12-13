@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FFF9FB; /* Luminous White-Pink Pearl */
+  --foreground: #14070D; /* High-Contrast Obsidian Charcoal */
+  --white-metallic: #F7F8FA;
+  --pink-metallic: #FF85B8;
+  --pink-metallic-bright: #FF6BAE;
+  --peach-base: #FADADD;
+  --peach-warm: #F4A460;
+  --peach-deep: #C85A8B;
+  --gold-metallic: #D4AF37;
+  --gold-champagne: #F3D697;
+  --rose-gold: #FF85B8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-charcoal: var(--foreground);
+  --color-white-metallic: var(--white-metallic);
+  --color-pink-metallic: var(--pink-metallic);
+  --color-peach-base: var(--peach-base);
+  --color-peach-warm: var(--peach-warm);
+  --color-peach-deep: var(--peach-deep);
+  --color-gold-metallic: var(--gold-metallic);
+  --color-gold-champagne: var(--gold-champagne);
+  --color-rose-gold: var(--rose-gold);
+  --color-sand: #F9F5F0;
+
+  --font-serif: var(--font-playfair), serif;
+  --font-sans: var(--font-inter), sans-serif;
+  --font-accent: var(--font-cormorant), serif;
+
+  --animate-shimmer: shimmer 2.4s linear infinite;
+  --animate-pulse-gold: pulse-gold 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-bob: bob 3s ease-in-out infinite;
+
+  @keyframes shimmer {
+    from {
+      background-position: 200% center;
+    }
+    to {
+      background-position: -200% center;
+    }
+  }
+
+  @keyframes pulse-gold {
+    0%, 100% {
+      opacity: 1;
+      box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45);
+    }
+    50% {
+      opacity: 0.9;
+      box-shadow: 0 0 0 12px rgba(255, 133, 184, 0);
+    }
+  }
+
+  @keyframes bob {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+}
+
+@utility text-gold-gradient {
+  background: linear-gradient(to right, #B38728, #D4AF37, #FF6BAE, #D4AF37);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gold-gradient {
+  background: linear-gradient(135deg, #F3D697 0%, #D4AF37 50%, #FF85B8 100%);
+}
+
+@utility bg-tri-metallic {
+  background: linear-gradient(90deg, #FFFFFF 0%, #FFF2F8 30%, #FFB8D6 62%, #F3D697 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
